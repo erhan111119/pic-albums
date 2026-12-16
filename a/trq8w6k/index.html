@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<title>图集 2026-12-16 19:43</title>
+<style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#0d0f13; --card:#181b21; --line:#262a32;
+  --txt:#e9ecf1; --dim:#98a0ad; --acc:#5b8cff;
+}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--txt); min-height:100vh;
+  font:15px/1.5 "Segoe UI","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+body.lock{overflow:hidden}
+img{display:block}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+
+/* ---------- 头部 ---------- */
+.bar{
+  position:sticky; top:0; z-index:20;
+  display:flex; align-items:center; gap:16px;
+  padding:14px 20px; padding-top:calc(14px + env(safe-area-inset-top));
+  background:rgba(13,15,19,.86); backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.bar-txt{min-width:0;flex:1}
+.bar h1{margin:0;font-size:17px;font-weight:600;letter-spacing:.2px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meta{margin-top:3px;font-size:12.5px;color:var(--dim)}
+.btn{
+  flex:none; padding:9px 16px; border-radius:999px; font-size:13.5px; font-weight:600;
+  background:var(--acc); color:#fff; transition:filter .15s,opacity .15s;
+}
+.btn:hover{filter:brightness(1.1)}
+.btn:disabled{opacity:.55;cursor:default}
+
+/* ---------- 网格 ---------- */
+.grid{
+  display:grid; gap:10px; padding:16px 20px 8px;
+  grid-template-columns:repeat(auto-fill,minmax(158px,1fr));
+}
+@media (max-width:520px){
+  .grid{grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:6px;padding:10px 10px 6px}
+  .bar{padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top))}
+  .bar h1{font-size:15.5px}
+}
+.cell{
+  position:relative; aspect-ratio:1/1; border-radius:10px; overflow:hidden;
+  background:var(--card); cursor:zoom-in; border:1px solid var(--line);
+  transition:transform .18s ease, border-color .18s;
+  content-visibility:auto;
+}
+.cell:hover{transform:translateY(-2px);border-color:#38414f}
+.cell img{width:100%;height:100%;object-fit:cover}
+.cell .n{
+  position:absolute; left:6px; bottom:6px; max-width:calc(100% - 12px);
+  font-size:10.5px; color:#fff; background:rgba(0,0,0,.55);
+  padding:2px 6px; border-radius:5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  opacity:0; transition:opacity .18s;
+}
+.cell:hover .n{opacity:1}
+@media (hover:none){ .cell .n{display:none} }
+
+.foot{
+  padding:14px 20px calc(24px + env(safe-area-inset-bottom));
+  font-size:12px; color:var(--dim); text-align:center;
+}
+
+/* ---------- 灯箱 ---------- */
+.lb{position:fixed; inset:0; z-index:60; background:#000; display:flex; flex-direction:column}
+.lb[hidden]{display:none}
+.lb-bar{
+  flex:none; display:flex; align-items:center; gap:12px;
+  padding:10px 14px; padding-top:calc(10px + env(safe-area-inset-top));
+  color:#c9cfd8; font-size:13px; background:linear-gradient(#000c,#0000);
+}
+.counter{flex:none; font-variant-numeric:tabular-nums}
+.lb-name{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#8c939e}
+.lb-acts{flex:none; display:flex; gap:4px}
+.ibtn{
+  width:38px;height:38px;border-radius:50%;font-size:17px;line-height:1;
+  display:grid;place-items:center;color:#dcdfe4;
+}
+.ibtn:hover{background:#ffffff1a}
+.stage{
+  flex:1; min-height:0; display:grid; place-items:center; overflow:hidden;
+  touch-action:none; user-select:none;
+}
+.stage img{
+  max-width:100%; max-height:100%; object-fit:contain;
+  transform-origin:center center; will-change:transform;
+  transition:transform .18s ease;
+}
+.stage img.zoomed{transition:none}
+.nav{
+  position:absolute; top:50%; transform:translateY(-50%);
+  width:46px;height:64px; font-size:30px; color:#fff; opacity:.5;
+  display:grid;place-items:center; border-radius:10px;
+}
+.nav:hover{opacity:.95;background:#ffffff14}
+.prev{left:6px} .next{right:6px}
+@media (hover:none){ .nav{display:none} }
+.hint{
+  position:absolute; left:50%; bottom:calc(18px + env(safe-area-inset-bottom)); transform:translateX(-50%);
+  font-size:11.5px; color:#7d848f; background:#000000a8; padding:5px 12px; border-radius:999px;
+  pointer-events:none; transition:opacity .5s; white-space:nowrap;
+}
+
+/* ---------- 密码门 ---------- */
+.gate{
+  position:fixed; inset:0; z-index:80; display:grid; place-items:center;
+  background:radial-gradient(1000px 600px at 50% -10%,#1b2540,#0d0f13 70%);
+  padding:20px;
+}
+.gate[hidden]{display:none}
+.gate-box{
+  width:100%; max-width:340px; background:#14171d; border:1px solid var(--line);
+  border-radius:16px; padding:26px 22px; text-align:center;
+  box-shadow:0 24px 60px #000000b0;
+}
+.lock{font-size:26px; margin-bottom:6px}
+.gate-box h2{margin:0 0 6px; font-size:17px; font-weight:600}
+.gate-sub{margin:0 0 18px; font-size:12.5px; color:var(--dim)}
+.gate-box input{
+  width:100%; padding:11px 13px; border-radius:10px; font-size:15px;
+  background:#0d1014; border:1px solid #2b3140; color:var(--txt); outline:none;
+  text-align:center; letter-spacing:2px;
+}
+.gate-box input:focus{border-color:var(--acc)}
+.gate-box button{
+  width:100%; margin-top:12px; padding:11px; border-radius:10px;
+  background:var(--acc); color:#fff; font-weight:600; font-size:14.5px;
+}
+.gate-err{margin:10px 0 0; min-height:16px; font-size:12.5px; color:#ff7a7a}</style>
+</head>
+<body>
+
+<div class="gate" id="gate" hidden>
+  <form class="gate-box" id="gate-form" autocomplete="off">
+    <div class="lock">&#128274;</div>
+    <h2 id="gate-title">受保护的图集</h2>
+    <p class="gate-sub">需要密码才能查看，密码由分享者提供</p>
+    <input id="pw" type="password" inputmode="text" placeholder="输入访问密码" autocomplete="off" spellcheck="false">
+    <button type="submit" id="pw-go">解锁</button>
+    <p class="gate-err" id="pw-err"></p>
+  </form>
+</div>
+
+<div class="app" id="app" hidden>
+  <header class="bar">
+    <div class="bar-txt">
+      <h1 id="ttl">图集</h1>
+      <div class="meta" id="meta"></div>
+    </div>
+    <button class="btn" id="zip" type="button">打包下载</button>
+  </header>
+  <main class="grid" id="grid"></main>
+  <footer class="foot" id="foot"></footer>
+</div>
+
+<div class="lb" id="lb" hidden>
+  <div class="lb-bar">
+    <span class="counter" id="counter"></span>
+    <span class="lb-name" id="lb-name"></span>
+    <span class="lb-acts">
+      <button class="ibtn" id="lb-dl" type="button" title="下载这张">&#10515;</button>
+      <button class="ibtn" id="lb-x" type="button" title="关闭">&#10005;</button>
+    </span>
+  </div>
+  <div class="stage" id="stage"><img id="big" alt=""></div>
+  <button class="nav prev" id="prev" type="button" aria-label="上一张">&#8249;</button>
+  <button class="nav next" id="next" type="button" aria-label="下一张">&#8250;</button>
+  <div class="hint" id="hint">左右滑动切换 · 双击放大</div>
+</div>
+
+<script type="application/json" id="payload">{"title":"图集 2026-12-16 19:43","created":"2026-12-16T11:43:53.584Z","foot":"图片托管在 GitHub Pages · 点开看大图 · 下载和打包给的是原图","enc":false,"items":[{"n":"001.jpg","title":"0a83b67c9cbaed6707db3ebf9f9a6873.jpg","sz":2295593,"f":"prev/001.webp","dl":"orig/001.jpg","th":"th/001.webp"},{"n":"002.jpg","title":"00b45afe4046cad6db68583ecb974c7c.jpg","sz":187041,"f":"orig/002.jpg","th":"th/002.webp"},{"n":"003.jpg","title":"0c545ece7646854e477b0e4f3274d94d.jpg","sz":6469632,"f":"prev/003.webp","dl":"orig/003.jpg","th":"th/003.webp"},{"n":"004.jpg","title":"1b8b78205fe0fcdb7c24fdb6f9479ab9.jpg","sz":2331305,"f":"prev/004.webp","dl":"orig/004.jpg","th":"th/004.webp"},{"n":"005.png","title":"1dd8e240bceddd04700a3992a303dbe6.png","sz":3172590,"f":"prev/005.webp","dl":"orig/005.png","th":"th/005.webp"},{"n":"006.png","title":"1ecde45eba93a2ac5491f14f0b5ced9f.png","sz":759996,"f":"orig/006.png","th":"th/006.webp"},{"n":"007.png","title":"2f09f6e290b2dc86103dcd32c2c6768e.png","sz":3571197,"f":"prev/007.webp","dl":"orig/007.png","th":"th/007.webp"},{"n":"008.png","title":"3c44b176bad582f406ec82e7f9127f05.png","sz":4396028,"f":"prev/008.webp","dl":"orig/008.png","th":"th/008.webp"},{"n":"009.jpg","title":"3dd7ec106ae5c8efd941aea6f265338b.png","sz":2684482,"f":"prev/009.webp","dl":"orig/009.jpg","th":"th/009.webp"},{"n":"010.jpg","title":"3e5250208eaae60a91fa946886502c16.jpg","sz":3058346,"f":"prev/010.webp","dl":"orig/010.jpg","th":"th/010.webp"},{"n":"011.jpg","title":"3eb59bffd9abba36966f1f95b0d32195.jpg","sz":1048303,"f":"prev/011.webp","dl":"orig/011.jpg","th":"th/011.webp"},{"n":"012.png","title":"4a0c6093b623f85784b484825f1d4148.png","sz":6188979,"f":"prev/012.webp","dl":"orig/012.png","th":"th/012.webp"},{"n":"013.png","title":"4d9c7bccce15005dcb5cba4ffd40a80f.png","sz":3142045,"f":"prev/013.webp","dl":"orig/013.png","th":"th/013.webp"},{"n":"014.png","title":"4d199da2f622ece6bb3ad6803bb0abfe.png","sz":9748646,"f":"prev/014.webp","dl":"orig/014.png","th":"th/014.webp"},{"n":"015.jpg","title":"4e7dccf1dd65a76025ce69923716fdb9.jpg","sz":4841594,"f":"prev/015.webp","dl":"orig/015.jpg","th":"th/015.webp"},{"n":"016.jpg","title":"5d4ab4240c7722448ff91179240293da.jpg","sz":1752526,"f":"prev/016.webp","dl":"orig/016.jpg","th":"th/016.webp"},{"n":"017.jpg","title":"5fa84b0d0205d86d78f6675f408ea325.jpg","sz":8880007,"f":"prev/017.webp","dl":"orig/017.jpg","th":"th/017.webp"},{"n":"018.png","title":"6c556bd141f6209570b3d00d858f2af4.png","sz":1011347,"f":"prev/018.webp","dl":"orig/018.png","th":"th/018.webp"},{"n":"019.jpg","title":"7b6d508d8443c54b258f0513bd1cf93c.jpg","sz":6068502,"f":"prev/019.webp","dl":"orig/019.jpg","th":"th/019.webp"},{"n":"020.jpg","title":"7b70b47d80259806b9c331e001a5b343.jpg","sz":1887957,"f":"prev/020.webp","dl":"orig/020.jpg","th":"th/020.webp"},{"n":"021.png","title":"7cc36d3951bbd46ab5bbab143419d493.png","sz":1142874,"f":"prev/021.webp","dl":"orig/021.png","th":"th/021.webp"},{"n":"022.jpg","title":"8b7fea514c9c17debc55ce559bad8375.jpg","sz":2585671,"f":"prev/022.webp","dl":"orig/022.jpg","th":"th/022.webp"},{"n":"023.jpg","title":"08c25cd0e0635ba5e0e4e3526c41a650.jpg","sz":8695624,"f":"prev/023.webp","dl":"orig/023.jpg","th":"th/023.webp"},{"n":"024.png","title":"8d3bd9b5632199395907d2762f9cde63.png","sz":5870727,"f":"prev/024.webp","dl":"orig/024.png","th":"th/024.webp"},{"n":"025.png","title":"8e0d4340372054fadeafef4d07c88afc.png","sz":4057810,"f":"prev/025.webp","dl":"orig/025.png","th":"th/025.webp"},{"n":"026.jpg","title":"09b39bd83d6cd64dc28471489237fe9a.jpg","sz":963272,"f":"prev/026.webp","dl":"orig/026.jpg","th":"th/026.webp"},{"n":"027.jpg","title":"9bc6e872a43c85779fb1e92cae9f3fb8.jpg","sz":1155110,"f":"prev/027.webp","dl":"orig/027.jpg","th":"th/027.webp"},{"n":"028.jpg","title":"9e170621c0cbf7dc65e4c0d5727dbe6d.jpg","sz":2774911,"f":"prev/028.webp","dl":"orig/028.jpg","th":"th/028.webp"},{"n":"029.jpg","title":"09e396039506c8c8239c413e960d0a25.jpg","sz":717193,"f":"orig/029.jpg","th":"th/029.webp"},{"n":"030.jpg","title":"9eae22dcb8bbc9ff919ab9bb5601fe2a.jpg","sz":5224066,"f":"prev/030.webp","dl":"orig/030.jpg","th":"th/030.webp"},{"n":"031.jpg","title":"15d15057583a3f480b7ec1933d99720d.jpg","sz":2163058,"f":"prev/031.webp","dl":"orig/031.jpg","th":"th/031.webp"},{"n":"032.png","title":"24ff8e15f4c6245e2406c71f943dee9e.png","sz":1095270,"f":"prev/032.webp","dl":"orig/032.png","th":"th/032.webp"},{"n":"033.jpg","title":"35b62e529a5169a5376564ac5c8b62ba.jpg","sz":4033452,"f":"prev/033.webp","dl":"orig/033.jpg","th":"th/033.webp"},{"n":"034.png","title":"55cce12892594d31f628dc0f2bce69ad.png","sz":4481336,"f":"prev/034.webp","dl":"orig/034.png","th":"th/034.webp"},{"n":"035.jpg","title":"62a7cbf946c21279ade62e003a870484.jpg","sz":1806206,"f":"prev/035.webp","dl":"orig/035.jpg","th":"th/035.webp"},{"n":"036.jpg","title":"62d2afd2de651029af5b0b5c5287879e.jpg","sz":1386036,"f":"prev/036.webp","dl":"orig/036.jpg","th":"th/036.webp"},{"n":"037.png","title":"66bc115912409d9d10f93cbb3872b811.png","sz":5875151,"f":"prev/037.webp","dl":"orig/037.png","th":"th/037.webp"},{"n":"038.png","title":"69d9ec76cc6775098f0fbd1c8dbbae64.png","sz":4899471,"f":"prev/038.webp","dl":"orig/038.png","th":"th/038.webp"},{"n":"039.jpg","title":"73ee36179d711e601b65e8742b230d7a.jpg","sz":5151955,"f":"prev/039.webp","dl":"orig/039.jpg","th":"th/039.webp"},{"n":"040.png","title":"78f2a1521c5632127d3863244acb40f0.png","sz":6975570,"f":"prev/040.webp","dl":"orig/040.png","th":"th/040.webp"},{"n":"041.jpg","title":"99d7fdc970aed252463344f924d3cdad.jpg","sz":1951189,"f":"prev/041.webp","dl":"orig/041.jpg","th":"th/041.webp"},{"n":"042.jpg","title":"138ef6749ab9eda2518fefd99784982a.jpg","sz":1823886,"f":"prev/042.webp","dl":"orig/042.jpg","th":"th/042.webp"},{"n":"043.png","title":"234c04fa9f3982f18872ee815a189801.png","sz":2884048,"f":"prev/043.webp","dl":"orig/043.png","th":"th/043.webp"},{"n":"044.png","title":"274c2d7ab7218fb61745283692835194.png","sz":2571775,"f":"prev/044.webp","dl":"orig/044.png","th":"th/044.webp"},{"n":"045.png","title":"584ce4b66e832b8dca8b7419a244f36e.png","sz":1746557,"f":"prev/045.webp","dl":"orig/045.png","th":"th/045.webp"},{"n":"046.jpg","title":"808ad058ebd4b32d6be785c5c3a5e789.jpg","sz":578227,"f":"orig/046.jpg","th":"th/046.webp"},{"n":"047.jpg","title":"818ba623988989938ae7c3647192df87.png","sz":4695678,"f":"prev/047.webp","dl":"orig/047.jpg","th":"th/047.webp"},{"n":"048.png","title":"886ab65a929fcb755e3a142ce6359d66.png","sz":2227925,"f":"prev/048.webp","dl":"orig/048.png","th":"th/048.webp"},{"n":"049.jpg","title":"954fcd4dfefc34fd10ade16cd8871456.png","sz":2916705,"f":"prev/049.webp","dl":"orig/049.jpg","th":"th/049.webp"},{"n":"050.jpg","title":"4137f9dfb6f5d8c7efa330e4976e583a.jpg","sz":1888594,"f":"prev/050.webp","dl":"orig/050.jpg","th":"th/050.webp"},{"n":"051.jpg","title":"6168f449ae7911ced0206c0549182ee6.jpg","sz":1198283,"f":"prev/051.webp","dl":"orig/051.jpg","th":"th/051.webp"},{"n":"052.png","title":"7221fb8aae49e5f84240d2f5c74e6926.png","sz":4987086,"f":"prev/052.webp","dl":"orig/052.png","th":"th/052.webp"},{"n":"053.jpg","title":"7876b3c3ad4ce8487bb7f1dd282759d9.jpg","sz":3931187,"f":"prev/053.webp","dl":"orig/053.jpg","th":"th/053.webp"},{"n":"054.jpg","title":"8931a92cd704bc5fc98b7facce62999d.jpg","sz":2444944,"f":"prev/054.webp","dl":"orig/054.jpg","th":"th/054.webp"},{"n":"055.jpg","title":"33463f7ea92f753f7cdfc13cb5ae43b7.jpg","sz":2125193,"f":"prev/055.webp","dl":"orig/055.jpg","th":"th/055.webp"},{"n":"056.jpg","title":"065477b2ba66e0bff0ca417f3200b377.jpg","sz":2394777,"f":"prev/056.webp","dl":"orig/056.jpg","th":"th/056.webp"},{"n":"057.png","title":"309217cab4c848fcd582e31a2b1a41b9.png","sz":2805055,"f":"prev/057.webp","dl":"orig/057.png","th":"th/057.webp"},{"n":"058.jpg","title":"588643da932ac5b0709979f9f4aec396.jpg","sz":595354,"f":"orig/058.jpg","th":"th/058.webp"},{"n":"059.jpg","title":"923999ca2b8c9bae33da71f54aac6ec6.jpg","sz":9539798,"f":"prev/059.webp","dl":"orig/059.jpg","th":"th/059.webp"},{"n":"060.jpg","title":"2349423b06fc0828e739d30b02c34b9a.jpg","sz":3505452,"f":"prev/060.webp","dl":"orig/060.jpg","th":"th/060.webp"},{"n":"061.jpg","title":"4823553f8b48101b66e54628577d7035.jpg","sz":2797963,"f":"prev/061.webp","dl":"orig/061.jpg","th":"th/061.webp"},{"n":"062.png","title":"14152216d29d888b4044b0c9ece65951.png","sz":3995215,"f":"prev/062.webp","dl":"orig/062.png","th":"th/062.webp"},{"n":"063.jpg","title":"75801086f7100f67eb305cbfacf16c33.png","sz":3217242,"f":"prev/063.webp","dl":"orig/063.jpg","th":"th/063.webp"},{"n":"064.png","title":"68779245932762270a541133a9771d7c.png","sz":3065346,"f":"prev/064.webp","dl":"orig/064.png","th":"th/064.webp"},{"n":"065.png","title":"a3090f43e16fe9e863567974ef48f314.png","sz":8339388,"f":"prev/065.webp","dl":"orig/065.png","th":"th/065.webp"},{"n":"066.png","title":"a61771fcc0f72aa3551882b33ff2b738.png","sz":9413661,"f":"prev/066.webp","dl":"orig/066.png","th":"th/066.webp"},{"n":"067.jpg","title":"b2d212a3688f814d778c6816ef5b6e3d.jpg","sz":1196359,"f":"prev/067.webp","dl":"orig/067.jpg","th":"th/067.webp"},{"n":"068.png","title":"b08d65036c88e30a10ba073dfdec6d45.png","sz":3532476,"f":"prev/068.webp","dl":"orig/068.png","th":"th/068.webp"},{"n":"069.png","title":"b85d7e6011d7c9d41bc9ca49ca1ad212.png","sz":8849935,"f":"prev/069.webp","dl":"orig/069.png","th":"th/069.webp"},{"n":"070.jpg","title":"b171ac4c4ab8318962474d3517651cd5.jpg","sz":385019,"f":"orig/070.jpg","th":"th/070.webp"},{"n":"071.jpg","title":"b1550c16a69df3914f6daab3989dc01e.jpg","sz":1900009,"f":"prev/071.webp","dl":"orig/071.jpg","th":"th/071.webp"},{"n":"072.png","title":"bd2da1b79ab698df44e069617cca4fbb.png","sz":3860372,"f":"prev/072.webp","dl":"orig/072.png","th":"th/072.webp"},{"n":"073.jpg","title":"c1ca1090d376407d3a1cddf7edac99f9.jpg","sz":1128516,"f":"prev/073.webp","dl":"orig/073.jpg","th":"th/073.webp"},{"n":"074.png","title":"c58c267acfe7d5abd706779e68534af2.png","sz":7394322,"f":"prev/074.webp","dl":"orig/074.png","th":"th/074.webp"},{"n":"075.png","title":"c69415dc51fbadb431ce9851d5ea02db.png","sz":10004140,"f":"prev/075.webp","dl":"orig/075.png","th":"th/075.webp"},{"n":"076.jpg","title":"cd4b5f7fbbbb025eeaa1b48122be921d.png","sz":3021692,"f":"prev/076.webp","dl":"orig/076.jpg","th":"th/076.webp"},{"n":"077.jpg","title":"cd32d02ac3135cc6989bad258d955475.jpg","sz":5242079,"f":"prev/077.webp","dl":"orig/077.jpg","th":"th/077.webp"},{"n":"078.png","title":"d4d723e0427cf6e8b5ac0cf3cce607ab.png","sz":11559951,"f":"prev/078.webp","dl":"orig/078.png","th":"th/078.webp"},{"n":"079.png","title":"d24288207518356acc2907e22c2b38ce.png","sz":3482471,"f":"prev/079.webp","dl":"orig/079.png","th":"th/079.webp"},{"n":"080.png","title":"da8c606500f3f94239097c899230a6c7.png","sz":1823367,"f":"prev/080.webp","dl":"orig/080.png","th":"th/080.webp"},{"n":"081.png","title":"db6931408ec655acc69016a94245f60b.png","sz":1285946,"f":"prev/081.webp","dl":"orig/081.png","th":"th/081.webp"},{"n":"082.png","title":"dd1d2b003f50591a6dc420f1185b92b7.png","sz":1192297,"f":"prev/082.webp","dl":"orig/082.png","th":"th/082.webp"},{"n":"083.png","title":"dfc3d143d31622a2bec75ce2eddf81b8.png","sz":9074469,"f":"prev/083.webp","dl":"orig/083.png","th":"th/083.webp"},{"n":"084.jpg","title":"dffe04cf8f221f8f8a8ef2726694b2f6.jpg","sz":180839,"f":"orig/084.jpg","th":"th/084.webp"},{"n":"085.jpg","title":"e5ea3200ac7c2febbfcc932ebf3cd876.jpg","sz":5106220,"f":"prev/085.webp","dl":"orig/085.jpg","th":"th/085.webp"},{"n":"086.jpg","title":"e68add96fb725b441d4e3bc22dce1162.jpg","sz":750521,"f":"orig/086.jpg","th":"th/086.webp"},{"n":"087.png","title":"e975ea498e23c6f026139760c77f96b7.png","sz":7816181,"f":"prev/087.webp","dl":"orig/087.png","th":"th/087.webp"},{"n":"088.png","title":"e3269b1a7789d3d341fbaced37b5e050.png","sz":5752360,"f":"prev/088.webp","dl":"orig/088.png","th":"th/088.webp"},{"n":"089.jpg","title":"ef40cab5c112d8bf7466857a4a2e6797.jpg","sz":238624,"f":"orig/089.jpg","th":"th/089.webp"},{"n":"090.jpg","title":"f1df429a7a3caff686f8ef78eb95d6c8.jpg","sz":902975,"f":"orig/090.jpg","th":"th/090.webp"},{"n":"091.png","title":"f3f00e798e474e03709be6d4518859aa.png","sz":2988858,"f":"prev/091.webp","dl":"orig/091.png","th":"th/091.webp"},{"n":"092.png","title":"f5b62acf24b3717780bcd47bb4a3d3cf.png","sz":10099930,"f":"prev/092.webp","dl":"orig/092.png","th":"th/092.webp"},{"n":"093.jpg","title":"f09b822ea8471d5b673c06a82100d42f.jpg","sz":5034330,"f":"prev/093.webp","dl":"orig/093.jpg","th":"th/093.webp"},{"n":"094.png","title":"f56432c758bb3daf6bad753fb933e200.png","sz":9299363,"f":"prev/094.webp","dl":"orig/094.png","th":"th/094.webp"},{"n":"095.png","title":"feb6e99ad3617600603a1b322fd54f8b.png","sz":3120736,"f":"prev/095.webp","dl":"orig/095.png","th":"th/095.webp"}]}</script>
+<script>/* ---------- shared: base64 / 密码加密（生成器与相册页共用） ---------- */
+function u8ToB64(u8) {
+  var s = '', CH = 0x8000;
+  for (var i = 0; i < u8.length; i += CH) {
+    s += String.fromCharCode.apply(null, u8.subarray(i, i + CH));
+  }
+  return btoa(s);
+}
+function b64ToU8(b64) {
+  var bin = atob(b64), n = bin.length, out = new Uint8Array(n);
+  for (var i = 0; i < n; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+function strToU8(s) { return new TextEncoder().encode(s); }
+function u8ToStr(u8) { return new TextDecoder().decode(u8); }
+function randBytes(n) { return crypto.getRandomValues(new Uint8Array(n)); }
+
+async function deriveKey(password, salt, iterations) {
+  var base = await crypto.subtle.importKey('raw', strToU8(password), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey(
+    { name: 'PBKDF2', salt: salt, iterations: iterations, hash: 'SHA-256' },
+    base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']
+  );
+}
+
+/* 把 items 数组加密成信封对象；失败了（老浏览器无 WebCrypto）返回 null */
+async function encryptItems(password, items) {
+  if (!(crypto && crypto.subtle)) return null;
+  var iter = 200000;
+  var salt = randBytes(16), iv = randBytes(12);
+  var key = await deriveKey(password, salt, iter);
+  var ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, strToU8(JSON.stringify(items)));
+  return { salt: u8ToB64(salt), iv: u8ToB64(iv), iter: iter, data: u8ToB64(new Uint8Array(ct)) };
+}
+
+/* 用密码解开信封；密码错误会抛异常 */
+async function decryptItems(password, env) {
+  var key = await deriveKey(password, b64ToU8(env.salt), env.iter || 200000);
+  var pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64ToU8(env.iv) }, key, b64ToU8(env.data));
+  return JSON.parse(u8ToStr(new Uint8Array(pt)));
+}
+/* ---------- 最小 ZIP 打包（store 模式，不压缩：图片本来已压缩） ---------- */
+var CRC = (function () {
+  var t = new Uint32Array(256);
+  for (var n = 0; n < 256; n++) {
+    var c = n;
+    for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+function crc32(u8) {
+  var c = 0xFFFFFFFF;
+  for (var i = 0; i < u8.length; i++) c = CRC[(c ^ u8[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+function makeZip(files, when) {
+  var enc = new TextEncoder(), chunks = [], central = [], offset = 0;
+  var d = when || new Date();
+  var dosTime = ((d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1)) & 0xFFFF;
+  var dosDate = (((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate()) & 0xFFFF;
+  files.forEach(function (f) {
+    var name = enc.encode(f.name), data = f.bytes, crc = crc32(data);
+    var lh = new Uint8Array(30 + name.length), lv = new DataView(lh.buffer);
+    lv.setUint32(0, 0x04034b50, true); lv.setUint16(4, 20, true); lv.setUint16(6, 0x0800, true);
+    lv.setUint16(8, 0, true); lv.setUint16(10, dosTime, true); lv.setUint16(12, dosDate, true);
+    lv.setUint32(14, crc, true); lv.setUint32(18, data.length, true); lv.setUint32(22, data.length, true);
+    lv.setUint16(26, name.length, true); lv.setUint16(28, 0, true);
+    lh.set(name, 30);
+    chunks.push(lh, data);
+    var ch = new Uint8Array(46 + name.length), cv = new DataView(ch.buffer);
+    cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true);
+    cv.setUint16(8, 0x0800, true); cv.setUint16(10, 0, true);
+    cv.setUint16(12, dosTime, true); cv.setUint16(14, dosDate, true);
+    cv.setUint32(16, crc, true); cv.setUint32(20, data.length, true); cv.setUint32(24, data.length, true);
+    cv.setUint16(28, name.length, true); cv.setUint16(30, 0, true); cv.setUint16(32, 0, true);
+    cv.setUint16(34, 0, true); cv.setUint16(36, 0, true); cv.setUint32(38, 0, true);
+    cv.setUint32(42, offset, true);
+    ch.set(name, 46);
+    central.push(ch);
+    offset += lh.length + data.length;
+  });
+  var cdSize = central.reduce(function (a, b) { return a + b.length; }, 0);
+  var eocd = new Uint8Array(22), ev = new DataView(eocd.buffer);
+  ev.setUint32(0, 0x06054b50, true);
+  ev.setUint16(8, files.length, true); ev.setUint16(10, files.length, true);
+  ev.setUint32(12, cdSize, true); ev.setUint32(16, offset, true); ev.setUint16(20, 0, true);
+  return new Blob(chunks.concat(central, [eocd]), { type: 'application/zip' });
+}
+
+(function () {
+  'use strict';
+
+  var P = JSON.parse(document.getElementById('payload').textContent);
+  var $ = function (id) { return document.getElementById(id); };
+  var grid = $('grid'), app = $('app'), gate = $('gate'), lb = $('lb');
+  var big = $('big'), stage = $('stage'), counter = $('counter'), lbName = $('lb-name');
+  var items = [], idx = 0, title = P.title || '图集';
+
+  document.title = title;
+  $('gate-title').textContent = title;
+  $('ttl').textContent = title;
+
+  /* ---------------- 小工具 ---------------- */
+  function fmtSize(n) {
+    if (!n) return '0 B';
+    var u = ['B', 'KB', 'MB', 'GB'], i = Math.floor(Math.log(n) / Math.log(1024));
+    i = Math.min(i, u.length - 1);
+    return (n / Math.pow(1024, i)).toFixed(i ? 1 : 0) + ' ' + u[i];
+  }
+  function dataUrlBytes(u) {
+    var i = u.indexOf(',');
+    if (u.slice(0, i).indexOf('base64') < 0) return strToU8(decodeURIComponent(u.slice(i + 1)));
+    return b64ToU8(u.slice(i + 1));
+  }
+  /* 取图：先试 CDN，失败自动换线，最后退同站 */
+  async function toBytes(u) {
+    if (u.slice(0, 5) === 'data:') return dataUrlBytes(u);
+    var first = res(u);
+    var tries = first === u ? [u] : [first, u];
+    var lastErr = null;
+    for (var i = 0; i < tries.length; i++) {
+      try {
+        var r = await fetch(tries[i], { cache: 'force-cache' });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return new Uint8Array(await r.arrayBuffer());
+      } catch (e) {
+        lastErr = e;
+        if (i === 0 && tries.length > 1) cdnFail(tries[0]);   // 这条线路不行，后面都别用了
+      }
+    }
+    throw new Error('取图失败 ' + ((lastErr && lastErr.message) || '') + '：' + u);
+  }
+  function saveBlob(blob, name) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name; a.style.display = 'none';
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 4000);
+  }
+  function fmtDate(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d)) return '';
+    var p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) +
+      ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+
+  /* ---------------- 图片加速（CDN） ----------------
+     页面在 https://用户名.github.io/仓库/a/批次/ 时，图片改走 jsDelivr：
+     国内实测原图 110KB/s → 1300+KB/s，缩略图延迟相近，且字节和原图完全一致。
+     任何一步出问题（自建域名、CDN 抽风、文件不存在）都自动退回同站相对路径，
+     退到底就是原来的行为，不会出现打不开的图。 */
+  var CDN_PREFIXES = (function () {
+    var m = /^([a-z0-9-]+)\.github\.io$/i.exec(location.hostname);
+    if (!m) return [];
+    var p = location.pathname.split('/').filter(Boolean);   // 仓库 / a / 批次
+    if (p.length < 3 || p[1] !== 'a') return [];
+    // jsDelivr 的路径格式：gh/用户名/仓库@分支/目录...   （仓库名只能出现一次）
+    var path = 'gh/' + m[1] + '/' + p[0] + '@main/' + p.slice(1, 3).join('/') + '/';
+    return [
+      'https://gcore.jsdelivr.net/' + path,
+      'https://fastly.jsdelivr.net/' + path,
+      'https://testingcf.jsdelivr.net/' + path
+    ];
+  })();
+  var cdnBad = Object.create(null);   // 已经确定连不上的线路，记住别再试
+
+  function currentPrefix() {
+    for (var i = 0; i < CDN_PREFIXES.length; i++) {
+      if (!cdnBad[CDN_PREFIXES[i]]) return CDN_PREFIXES[i];
+    }
+    return '';                        // 全挂 → 回同站
+  }
+  /* 把相对路径变成可用的绝对地址（可能带回退）
+     分流依据来自实测：缩略图 30KB 这种小文件，同站 Pages 反而略快（延迟主导）；
+     预览图 300KB+ 和原图几 MB，jsDelivr 快 10 倍以上（带宽主导）。 */
+  function res(rel) {
+    if (!rel) return rel;
+    if (rel.slice(0, 5) === 'data:' || /^https?:/i.test(rel)) return rel;
+    if (rel.indexOf('th/') === 0) return rel;        // 缩略图走同站
+    var pre = currentPrefix();
+    return pre ? pre + rel : rel;
+  }
+  /* 某条线路失败了：记下来，以后所有图都不再走它 */
+  function cdnFail(url) {
+    for (var i = 0; i < CDN_PREFIXES.length; i++) {
+      if (String(url).indexOf(CDN_PREFIXES[i]) === 0) cdnBad[CDN_PREFIXES[i]] = 1;
+    }
+  }
+  /* img 加载失败时的统一回退：CDN → 下一条线路 → 同站，试完就停，不会死循环 */
+  function absOf(rel) { try { return new URL(rel, location.href).href; } catch (e) { return rel; } }
+  function onImgFail(el, rel) {
+    cdnFail(el.src);
+    var next = res(rel);
+    if (absOf(next) === el.src) { el.onerror = null; return; }   // 没有别的地址可换
+    el.src = next;
+    if (!/^https?:/i.test(next)) el.onerror = null;              // 已经退到同站，不再重试
+  }
+
+  /* ---------------- 渲染相册 ---------------- */
+  function start(its) {
+    items = its;
+    var bytes = 0;
+    for (var i = 0; i < items.length; i++) {
+      bytes += items[i].sz || Math.round(((items[i].f || '').length) * 0.75);
+    }
+    $('meta').textContent = items.length + ' 张 · 约 ' + fmtSize(bytes) +
+      (fmtDate(P.created) ? ' · ' + fmtDate(P.created) : '');
+    $('foot').textContent = P.foot || '本文件包含全部图片，可离线打开、直接转发';
+
+    var frag = document.createDocumentFragment();
+    items.forEach(function (it, i) {
+      var cell = document.createElement('div');
+      cell.className = 'cell';
+      var img = document.createElement('img');
+      img.loading = 'lazy'; img.decoding = 'async'; img.alt = it.d || it.n || '';
+      // 先挂 onerror 再设 src：CDN 被墙时请求会瞬间失败，晚一步挂就收不到事件
+      img.onerror = function () { onImgFail(this, it.th || it.f); };
+      img.src = res(it.th || it.f);
+      cell.appendChild(img);
+      if (it.d) {
+        var tag = document.createElement('span');
+        tag.className = 'n'; tag.textContent = it.d;
+        cell.appendChild(tag);
+      }
+      cell.addEventListener('click', function () { open(i); });
+      frag.appendChild(cell);
+    });
+    grid.appendChild(frag);
+
+    app.hidden = false;
+    gate.hidden = true;
+  }
+
+  /* ---------------- 灯箱 ---------------- */
+  var scale = 1, tx = 0, ty = 0, tStart = null, pinch = null, lastTap = 0, lastTouchAt = 0;
+
+  function applyTransform() {
+    big.style.transform = 'translate3d(' + tx + 'px,' + ty + 'px,0) scale(' + scale + ')';
+  }
+  function resetZoom() {
+    scale = 1; tx = 0; ty = 0;
+    big.classList.remove('zoomed');
+    applyTransform();
+  }
+  function show(i) {
+    idx = (i + items.length) % items.length;
+    var it = items[idx];
+    resetZoom();
+    big.classList.remove('zoomed');
+    big.onerror = function () { onImgFail(this, it.f); };
+    big.src = res(it.f);
+    counter.textContent = (idx + 1) + ' / ' + items.length;
+    lbName.textContent = it.d || it.n || '';
+    // 预载相邻
+    [idx - 1, idx + 1].forEach(function (k) {
+      var n = items[(k + items.length) % items.length];
+      if (n && n !== it) {
+        var pre = new Image();
+        pre.onerror = (function (rel) { return function () { onImgFail(this, rel); }; })(n.f);
+        pre.src = res(n.f);
+      }
+    });
+  }
+  function open(i) {
+    lb.hidden = false;
+    document.body.classList.add('lock');
+    show(i);
+    hideHint();
+  }
+  function close() {
+    lb.hidden = true;
+    document.body.classList.remove('lock');
+    big.removeAttribute('src');
+  }
+  function next() { show(idx + 1); }
+  function prev() { show(idx - 1); }
+
+  var hintTimer = null;
+  function hideHint() {
+    var h = $('hint');
+    if (!h) return;
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(function () { h.style.opacity = 0; }, 2600);
+  }
+
+  function dist2(t) {
+    var dx = t[0].clientX - t[1].clientX, dy = t[0].clientY - t[1].clientY;
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+
+  stage.addEventListener('touchstart', function (e) {
+    if (e.touches.length === 2) {
+      pinch = { d: dist2(e.touches), s: scale };
+      tStart = null;
+      return;
+    }
+    if (e.touches.length === 1) {
+      tStart = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now(), moved: false };
+    }
+  }, { passive: true });
+
+  stage.addEventListener('touchmove', function (e) {
+    if (e.touches.length === 2 && pinch) {
+      e.preventDefault();
+      var s = Math.min(6, Math.max(1, pinch.s * (dist2(e.touches) / pinch.d)));
+      scale = s;
+      big.classList.add('zoomed');
+      applyTransform();
+      return;
+    }
+    if (e.touches.length === 1 && tStart) {
+      var dx = e.touches[0].clientX - tStart.x;
+      var dy = e.touches[0].clientY - tStart.y;
+      if (Math.abs(dx) > 8 || Math.abs(dy) > 8) tStart.moved = true;
+      if (scale > 1.02) {
+        e.preventDefault();
+        tx += dx; ty += dy;
+        if (Math.abs(dx) > 8) big.classList.add('zoomed');
+        tStart.x = e.touches[0].clientX; tStart.y = e.touches[0].clientY;
+        applyTransform();
+      }
+    }
+  }, { passive: false });
+
+  stage.addEventListener('touchend', function (e) {
+    lastTouchAt = Date.now();
+    if (pinch) {
+      if (scale < 1.05) resetZoom();
+      pinch = null;
+      return;
+    }
+    if (!tStart) return;
+    var t = e.changedTouches[0];
+    var dx = t.clientX - tStart.x, dy = t.clientY - tStart.y;
+    var quick = Date.now() - tStart.t < 300;
+    if (scale <= 1.02) {
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        dx < 0 ? next() : prev();
+      } else if (quick && !tStart.moved) {
+        var now = Date.now();
+        if (now - lastTap < 320) {
+          // 双击放大
+          var r = stage.getBoundingClientRect();
+          var px = t.clientX - (r.left + r.width / 2);
+          var py = t.clientY - (r.top + r.height / 2);
+          scale = 2.6;
+          tx = -px * (scale - 1); ty = -py * (scale - 1);
+          big.classList.add('zoomed');
+          applyTransform();
+          lastTap = 0;
+        } else {
+          lastTap = now;
+        }
+      }
+    } else if (quick && !tStart.moved) {
+      resetZoom();
+    }
+    tStart = null;
+  });
+
+  stage.addEventListener('click', function (e) {
+    if (e.target === stage) close();
+  });
+  big.addEventListener('dblclick', function () {
+    // 触摸端已经自己处理双击了，浏览器合成的 dblclick 会把它又缩回去，这里跳过
+    if (Date.now() - lastTouchAt < 1000) return;
+    if (scale > 1.02) resetZoom();
+    else { scale = 2.2; big.classList.add('zoomed'); applyTransform(); }
+  });
+
+  $('lb-x').addEventListener('click', close);
+  $('prev').addEventListener('click', function (e) { e.stopPropagation(); prev(); });
+  $('next').addEventListener('click', function (e) { e.stopPropagation(); next(); });
+  $('lb-dl').addEventListener('click', function () {
+    var it = items[idx];
+    var a = document.createElement('a');
+    a.href = res(it.dl || it.f); a.download = it.n || ('image-' + (idx + 1));
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowRight') next();
+    else if (e.key === 'ArrowLeft') prev();
+    else if (e.key === '0') resetZoom();
+  });
+
+  var zipping = false;
+  $('zip').addEventListener('click', function () {
+    if (zipping) return;
+    zipping = true;
+    var btn = this, old = btn.textContent;
+    btn.disabled = true;
+    (async function () {
+      try {
+        var files = [];
+        for (var i = 0; i < items.length; i++) {
+          btn.textContent = '打包 ' + (i + 1) + '/' + items.length;
+          await new Promise(function (r) { setTimeout(r, 0); });
+          var it = items[i];
+          files.push({ name: it.n || ('image-' + (i + 1)), bytes: await toBytes(it.dl || it.f) });
+        }
+        btn.textContent = '写入 zip…';
+        await new Promise(function (r) { setTimeout(r, 0); });
+        saveBlob(makeZip(files, P.created ? new Date(P.created) : new Date()),
+          (title.replace(/[\\/:*?"<>|]/g, '_') || '图集') + '.zip');
+      } catch (err) {
+        alert('打包失败：' + (err && err.message ? err.message : err));
+      } finally {
+        btn.textContent = old; btn.disabled = false; zipping = false;
+      }
+    })();
+  });
+
+  /* ---------------- 密码门 ---------------- */
+  function wireGate() {
+    gate.hidden = false;
+    var form = $('gate-form'), input = $('pw'), err = $('pw-err');
+    setTimeout(function () { input.focus(); }, 80);
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var pw = input.value;
+      if (!pw) return;
+      err.textContent = '';
+      var btn = $('pw-go');
+      btn.disabled = true; btn.textContent = '解锁中…';
+      decryptItems(pw, P.enc).then(function (its) {
+        input.value = '';
+        start(its);
+      }).catch(function () {
+        err.textContent = '密码不对，再试试';
+        input.select();
+      }).finally(function () {
+        btn.disabled = false; btn.textContent = '解锁';
+      });
+    });
+  }
+
+  /* ---------------- 启动 ---------------- */
+  if (P.enc) {
+    wireGate();
+  } else {
+    start(P.items || []);
+  }
+})();</script>
+</body>
+</html>
